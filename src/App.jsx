@@ -3,6 +3,7 @@ import "./App.css";
 import ToDoItem from "./components/ToDoItem/ToDoItem";
 import EditModal from "./components/EditModal/EditModal";
 import Form from "./components/Form/Form";
+import DeleteConfirm from "./components/DeleteConfirm/DeleteConfirm";
 
 function App() {
   const [toDos, setToDos] = useState(
@@ -10,7 +11,10 @@ function App() {
   );
   const [toDo, setToDo] = useState("");
   const [modal, setModal] = useState(false);
+  const [deleteModalConfirm, setdeleteModalConfirm] = useState(false);
   const [edit, setEdit] = useState({});
+
+  const [actionDelete, setactionDelete] = useState();
 
   useEffect(() => {
     localStorage.setItem("ToDos", JSON.stringify(toDos));
@@ -29,8 +33,18 @@ function App() {
           />
         )}
 
+        {deleteModalConfirm && (
+          <DeleteConfirm
+            actionDelete={actionDelete}
+            setToDos={setToDos}
+            toDos={toDos}
+            setactionDelete={setactionDelete}
+            setdeleteModalConfirm={setdeleteModalConfirm}
+          />
+        )}
+
         <div className="flex flex-col items-center mb-[30px]">
-          <h1 className="text-[30px] mb-[10px]">To Do List </h1>
+          <h1 className="text-[30px] mb-2.5">To Do List</h1>
           <Form
             setToDos={setToDos}
             setToDo={setToDo}
@@ -58,6 +72,8 @@ function App() {
             ) : (
               toDos.map((el, index) => (
                 <ToDoItem
+                  setactionDelete={setactionDelete}
+                  setdeleteModalConfirm={setdeleteModalConfirm}
                   key={el.id}
                   edit={edit}
                   setModal={setModal}

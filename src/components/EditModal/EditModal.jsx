@@ -16,7 +16,7 @@ export default function EditModal({ edit, setModal, toDos, setToDos }) {
 
   return (
     <div className="fixed inset-0 bg-[rgba(0,0,0,0.6)] flex items-center justify-center z-50">
-      <div className="bg-white p-[20px] rounded-[12px] w-[400px] text-center shadow-lg">
+      <div className="bg-white p-5   rounded-lg rounded-3 w-[400px] text-center shadow-lg">
         <div className="flex justify-between items-center mb-[15px]">
           <h2 className="text-[22px] font-semibold">Edit ToDo</h2>
           <span
@@ -32,21 +32,21 @@ export default function EditModal({ edit, setModal, toDos, setToDos }) {
             type="text"
             value={newText}
             onChange={(e) => setNewText(e.target.value)}
-            className="w-full p-[10px] border rounded-[8px] mb-[15px]"
+            className="w-full p-2.5 border rounded-lg mb-[15px]"
             placeholder="Enter New Text"
           />
 
           <div className="flex gap-2 justify-end">
             <button
               type="submit"
-              className="bg-[#009] cursor-pointer text-white p-[10px_30px] rounded-[8px]"
-            > 
+              className="bg-[#009] cursor-pointer text-white p-[5px_15px] rounded-lg"
+            >
               Save
             </button>
             <button
               type="button"
               onClick={() => setModal(false)}
-              className="bg-[gray] cursor-pointer text-white p-[10px_30px] rounded-[8px]"
+              className="bg-[gray] cursor-pointer text-white p-[5px_15px] rounded-lg"
             >
               Cancel
             </button>

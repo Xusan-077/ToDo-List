@@ -1,21 +1,20 @@
 export default function ToDoItem({
   text,
   index,
-  toDos,
-  setToDos,
   id,
   setModal,
   setEdit,
+  setdeleteModalConfirm,
+  setactionDelete,
 }) {
-  function handleDelete(Id) {
-    let filtred = toDos.filter((el) => el.id != Id);
-
-    setToDos([...filtred]);
-  }
-
   function handleEdit() {
     setEdit({ id: id, text: text });
     setModal(true);
+  }
+
+  function handleDelete() {
+    setactionDelete({ text: text, id: id });
+    setdeleteModalConfirm(true);
   }
 
   return (
@@ -28,13 +27,13 @@ export default function ToDoItem({
       <div className="group">
         <button
           onClick={handleEdit}
-          className="p-[10px_30px] cursor-pointer border border-[#000] text-center bg-[#bea200] text-[#fff]"
+          className="p-[10px_30px] cursor-pointer border border-black text-center bg-[#bea200] text-white"
         >
           Edit
         </button>
         <button
-          onClick={() => handleDelete(id)}
-          className="p-[10px_30px] cursor-pointer border text-center border-[#000] bg-[red] text-[#fff]"
+          onClick={handleDelete}
+          className="p-[10px_30px] cursor-pointer border text-center border-black bg-[red] text-white"
         >
           Delete
         </button>
